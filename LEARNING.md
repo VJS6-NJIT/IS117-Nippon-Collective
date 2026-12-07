@@ -118,3 +118,10 @@ The student will review the documentation for accuracy before submission.
 AI helped organize the research and develop possible design solutions. I selected the business direction, audience, features, and design approach based on my own preferences and the competitive research.
 
 Further verification and peer feedback will help improve the project before implementation.
+
+
+### Peer Review Status — Pending
+
+This project was completed individually by Vincent Steiner (VJS6-NJIT). A peer review request has been created through [GitHub Issue #1](https://github.com/VJS6-NJIT/IS117-Nippon-Collective/issues/1).
+
+Peer feedback is currently pending. Once feedback is received, it will be evaluated, documented, and addressed as appropriate. The issue will remain open until the review process is completed.

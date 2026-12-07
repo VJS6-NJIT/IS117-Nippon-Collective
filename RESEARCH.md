@@ -227,3 +227,9 @@ The issue will remain open until the required review process is completed.
 Nippon Collective will combine traditional and contemporary Japanese products in an accessible online store. The competitive research helped identify useful navigation, product presentation, and cultural storytelling approaches.
 
 The hybrid design supports both customer groups while providing a straightforward shopping experience. Further feedback and testing will help determine whether these decisions meet customer needs.
+
+### Peer Review Status — Pending
+
+This project was completed individually by Vincent Steiner (VJS6-NJIT). A peer review request has been created through [GitHub Issue #1](https://github.com/VJS6-NJIT/IS117-Nippon-Collective/issues/1).
+
+Peer feedback is currently pending. Once feedback is received, it will be evaluated, documented, and addressed as appropriate. The issue will remain open until the review process is completed.
