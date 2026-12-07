@@ -1,0 +1,389 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;600;700&display=swap');
+
+:root {
+    --crimson: #B32635;
+    --charcoal: #252525;
+    --ivory: #F7F3EB;
+    --indigo: #263D57;
+    --gold: #C5A46D;
+    --white: #FFFFFF;
+    --muted: #625E58;
+    --border: #DED7CA;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-family: 'Noto Sans JP', Arial, sans-serif;
+    line-height: 1.75;
+}
+
+h1, h2, h3 {
+    font-family: 'Noto Serif JP', Georgia, serif;
+    line-height: 1.35;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+}
+
+h2 {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+a {
+    color: var(--crimson);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 5px;
+}
+
+.site-header {
+    background: var(--charcoal);
+    color: var(--white);
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    border-bottom: 4px solid var(--crimson);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Noto Serif JP', Georgia, serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+    color: var(--ivory);
+}
+
+.logo {
+    width: 52px;
+    height: 45px;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--ivory);
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    color: var(--gold);
+}
+
+.hero {
+    background: linear-gradient(135deg, #263D57, #252525);
+    color: var(--ivory);
+    padding: 100px 6%;
+    text-align: center;
+    border-bottom: 5px solid var(--gold);
+}
+
+.hero h1 {
+    margin: 12px 0;
+}
+
+.hero h2 {
+    color: var(--gold);
+    font-weight: 400;
+    margin-top: 0;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 16px auto;
+}
+
+.eyebrow {
+    color: var(--crimson);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero .eyebrow,
+.about-section .eyebrow {
+    color: var(--gold);
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.button {
+    display: inline-block;
+    background: var(--crimson);
+    color: var(--white);
+    padding: 12px 24px;
+    border: 2px solid var(--crimson);
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.button:hover {
+    background: #8C1D29;
+    border-color: #8C1D29;
+}
+
+.button-outline {
+    background: transparent;
+    border-color: var(--gold);
+    color: var(--ivory);
+}
+
+.button-outline:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--charcoal);
+}
+
+.section {
+    padding: 65px 6%;
+    text-align: center;
+}
+
+.section-intro {
+    max-width: 750px;
+    margin: 0 auto 35px;
+    color: var(--muted);
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+    max-width: 1300px;
+    margin: 35px auto 0;
+}
+
+.collection-card,
+.research-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--crimson);
+    padding: 25px;
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.collection-symbol {
+    display: block;
+    font-family: 'Noto Serif JP', Georgia, serif;
+    font-size: 2.8rem;
+    color: var(--crimson);
+}
+
+.collection-card p {
+    color: var(--muted);
+}
+
+.about-section {
+    background: var(--indigo);
+    color: var(--ivory);
+}
+
+.about-section p {
+    max-width: 850px;
+    margin: 15px auto 25px;
+}
+
+.project-notice {
+    max-width: 950px;
+    margin: auto;
+}
+
+.research-hero {
+    padding: 55px 6%;
+}
+
+.research-container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 5%;
+}
+
+.research-section {
+    margin-bottom: 30px;
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.research-section > h2 {
+    margin-top: 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--gold);
+    color: var(--indigo);
+}
+
+.research-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.two-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.research-card h3 {
+    margin-top: 0;
+    color: var(--crimson);
+}
+
+.source-date {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.decision {
+    border-left: 4px solid var(--crimson);
+    background: var(--ivory);
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.decision h3 {
+    margin-top: 0;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border: 1px solid var(--border);
+    vertical-align: top;
+}
+
+th {
+    background: var(--indigo);
+    color: var(--white);
+}
+
+tbody tr:nth-child(even) {
+    background: var(--ivory);
+}
+
+.document-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.document-links a {
+    border: 1px solid var(--crimson);
+    padding: 10px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.document-links a:hover {
+    background: var(--crimson);
+    color: var(--white);
+}
+
+footer {
+    background: var(--charcoal);
+    color: var(--ivory);
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 4px solid var(--crimson);
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer a {
+    color: var(--gold);
+}
+
+@media (max-width: 900px) {
+    .research-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 65px 20px;
+    }
+
+    .research-grid,
+    .two-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .research-section {
+        padding: 18px;
+    }
+
+    .section {
+        padding: 40px 20px;
+    }
+
+    th, td {
+        min-width: 140px;
+        padding: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
