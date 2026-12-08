@@ -3,7 +3,7 @@
 **Student / owner:** Vincent Steiner ([VJS6-NJIT](https://github.com/VJS6-NJIT))  
 **Course:** IS117-005 · Fall 2026  
 **Project type:** Solo (no teammate participation claimed)  
-**Status:** Working A/B implementation committed on feature branch; publication, independent reviewer test and final student launch decision pending.
+**Status:** Both versions published; local checks passed; Version B selected by owner. Independent peer review and remaining published checks pending.
 
 ## Two implementations
 
@@ -13,13 +13,13 @@
 
 Both versions intentionally share catalog and checkout features so the test compares the **entry path**, not different cart behavior. They do not process payments, require names, emails or addresses, or represent a real shop.
 
-## Published link targets (verify after deployment)
+## Published websites
 
 - Version A: https://vjs6-njit.github.io/IS117-Nippon-Collective/version-a.html
 - Version B: https://vjs6-njit.github.io/IS117-Nippon-Collective/version-b.html
 - Repository: https://github.com/VJS6-NJIT/IS117-Nippon-Collective
 
-Links above are **deployment targets**, not proof that the feature branch is on the live public site. Publishing requires a reviewed merge to main and successful GitHub Pages deployment. These have not yet been verified.
+Both storefronts and the homepage and research page were observed loading on GitHub Pages on December 8, 2026, after PR #5 merged.
 
 ## User task and acceptance checks
 
@@ -29,7 +29,7 @@ Links above are **deployment targets**, not proof that the feature branch is on 
 4. Repeat from version B using the **Craftsmanship** story card to reach Furoshiki. Use its cultural source and finish/recover another demo order. Both versions use the same localStorage keys, so clear demo data before each independent comparison or record shared history as a test condition.
 5. At phone width (~375 px) check no clipped controls or horizontal overflow. Use Tab, Shift+Tab and Enter/Space to navigate both versions, operate search, category, add buttons, quantity, checkout and history. Check all navigation and cultural links.
 
-**Implementation check:** Source files for both layouts, shared catalog, cart and orders were added. **Functional browser test:** Pending. **Published-site checks:** Pending. **Real student observation:** Pending. Do not report these as passed before testing.
+**Local verification (December 8, 2026):** Vincent confirmed all eight checks passed on both versions: logo, homepage navigation, cultural links, A/B navigation, search and filters, cart, checkout, and order history after reload. Exact test order references and totals were not recorded. **Published checks:** Both layouts load and show the original logo; remaining functional, phone and keyboard checks pending. **Independent student observation:** Pending.
 
 ### Storage and privacy
 
@@ -42,9 +42,9 @@ Keys: `nipponCollective.cart.v1`, `nipponCollective.orders.v1`. The browser stor
 | Primary path | Search/category → product → cart | Cultural story → category → product → cart |
 | Discovery emphasis | Fast product navigation | Cultural background upfront |
 | Possible risk | Users may overlook culture | Extra reading/clicks for known products |
-| Status | Implemented; needs published and peer checks | Implemented; needs published and peer checks |
+| Status | Published; remaining functional and peer checks pending | Published; remaining functional and peer checks pending |
 
-**Provisional preference:** A, because its search and categories make a named-product task more direct and cultural notes remain on the product cards. This is a planning preference, **not a conclusion from student testing**. Final launch choice and rationale must be updated after the independent A/B comparison.
+**Owner launch choice: Version B.** I chose the story-first layout because cultural appreciation is central to Nippon Collective. Visitors can learn about Japanese traditions and the meaning behind products before making a selection. I want the store to offer an educational and meaningful shopping experience, not just a catalog. This is my design decision, not a result of independent peer testing.
 
 ## Collaboration and reviewer
 
@@ -62,12 +62,12 @@ Reviewer should run the same task without coaching in both versions, record comp
 
 ## AI use and verification
 
-AI helped draft the initial shared JavaScript logic, responsive styling, and comparison/checklist. Student code review and actual browser validation are still required. A page implementation is not a substitute for keyboard, phone, real-browser or independent peer checks.
+AI helped draft the initial shared JavaScript logic, responsive styling, and comparison/checklist. The owner confirmed local browser checks and published page loading. A page implementation is not a substitute for keyboard, phone, real-browser or independent peer checks.
 
 ## Submission
 
-After merge and successful Pages verification, submit a **direct link to this Build A/B record**:
+Direct link to this Build A/B record (remaining checks and peer review are pending):
 
 https://github.com/VJS6-NJIT/IS117-Nippon-Collective/blob/main/BUILD-AB.md
 
-Until merged, use the feature branch record URL in the pull request instead.
+Related implementation and fixes: [PR #5](https://github.com/VJS6-NJIT/IS117-Nippon-Collective/pull/5). Setup: clone the repository, run `npx serve .` in its root, and open `version-a.html` or `version-b.html` at the local server address.
