@@ -1,93 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Nippon Collective — Version A</title>
-    <link rel="stylesheet" href="shop.css">
-    <script defer src="app.js">
-    </script>
+    <link rel="stylesheet" href="shop.css" />
+    <script defer src="app.js"></script>
   </head>
   <body data-version="A">
     <a class="skip" href="#main">Skip to main content</a>
     <header class="header">
       <a class="brand" href="index.html">
-          <svg class="logo" viewBox="0 0 80 65" aria-hidden="true">
-              <circle cx="40" cy="27" r="24" fill="#B32635"/>
-              <path d="M5 58 L39 17 L75 58 Z" fill="#F7F3EB"/>
-              <path d="M29 29 L39 17 L50 30 L40 26 L36 32 Z" fill="#263D57"/>
-          </svg>
-          <span>NIPPON COLLECTIVE</span>
+        <svg class="logo" viewBox="0 0 80 65" aria-hidden="true">
+          <circle cx="40" cy="27" r="24" fill="#B32635" />
+          <path d="M5 58 L39 17 L75 58 Z" fill="#F7F3EB" />
+          <path d="M29 29 L39 17 L50 30 L40 26 L36 32 Z" fill="#263D57" />
+        </svg>
+        <span>NIPPON COLLECTIVE</span>
       </a>
-    <nav class="nav" aria-label="Main">
-      <a href="version-a.html" aria-current="page">A: Shop first</a>
-      <a href="version-b.html">B: Discover first</a>
-      <a href="#shop">Shop</a>
-      <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
-      <a href="#history-section">Order History</a>
-      <a href="research.html">Research</a>
-    </nav>
-    <span>Demo A · Product first</span>
-  </header>
-  <main id="main">
-    <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow">Version A · Product-first</p>
-        <h1>Find something that connects you to Japan.</h1>
-        <p>Browse traditional crafts and contemporary favorites with brief cultural notes alongside each example.</p>
-        <div class="hero-actions">
-          <a class="button" href="#shop">Shop sample products</a>
-          <a class="button secondary" href="version-b.html">Compare version B</a>
+      <nav class="nav" aria-label="Main">
+        <a href="version-a.html" aria-current="page">A: Shop first</a>
+        <a href="version-b.html">B: Discover first</a>
+        <a href="#shop">Shop</a>
+        <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+        <a href="#history-section">Order History</a>
+        <a href="research.html">Research</a>
+      </nav>
+      <span>Demo A · Product first</span>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow">Version A · Product-first</p>
+          <h1>Find something that connects you to Japan.</h1>
+          <p>
+            Browse traditional crafts and contemporary favorites with brief
+            cultural notes alongside each example.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#shop">Shop sample products</a>
+            <a class="button secondary" href="version-b.html"
+              >Compare version B</a
+            >
+          </div>
+          <p class="notice" role="note">
+            Educational demo only. Products, prices and orders are fictional; no
+            real purchase or payment is possible.
+          </p>
         </div>
-        <p class="notice" role="note">Educational demo only. Products, prices and orders are fictional; no real purchase or payment is possible.</p>
-      </div>
-    </section>
-    <section class="section wrap" id="shop">
-      <h2>Browse sample products</h2>
-      <div class="filter-bar">
-        <div class="field">
-          <label for="search">Search products</label>
-          <input id="search" type="search" placeholder="Try Furoshiki or manga">
+      </section>
+      <section class="section wrap" id="shop">
+        <h2>Browse sample products</h2>
+        <div class="filter-bar">
+          <div class="field">
+            <label for="search">Search products</label>
+            <input
+              id="search"
+              type="search"
+              placeholder="Try Furoshiki or manga"
+            />
+          </div>
+          <div class="field">
+            <label for="category-filter">Category</label>
+            <select id="category-filter"></select>
+          </div>
         </div>
-        <div class="field">
-          <label for="category-filter">Category</label>
-          <select id="category-filter">
-          </select>
+        <p id="results-count" aria-live="polite"></p>
+        <div id="products" class="product-grid"></div>
+      </section>
+      <section class="section wrap" id="cart">
+        <div class="cart-panel">
+          <h2>Demo cart</h2>
+          <div id="cart-items"></div>
+          <div class="summary">
+            <p>Sample subtotal: <strong id="subtotal">$0.00</strong></p>
+            <button id="checkout" class="button" type="button">
+              Confirm simulated order
+            </button>
+          </div>
+          <p class="muted">
+            No tax, shipping, payment or real checkout. Demo selections are
+            stored only in this browser.
+          </p>
         </div>
-      </div>
-      <p id="results-count" aria-live="polite">
-      </p>
-      <div id="products" class="product-grid">
-      </div>
-    </section>
-    <section class="section wrap" id="cart">
-      <div class="cart-panel">
-        <h2>Demo cart</h2>
-        <div id="cart-items">
-        </div>
-        <div class="summary">
-          <p>Sample subtotal: <strong id="subtotal">$0.00</strong>
+        <div
+          id="confirmation"
+          class="confirm"
+          role="status"
+          tabindex="-1"
+          hidden
+        ></div>
+        <div
+          id="message"
+          class="message"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+      </section>
+      <section class="section wrap" id="history-section">
+        <h2>Order History</h2>
+        <p>
+          Reload in the same browser to find the saved demo reference and total.
+          Clearing browser data can remove these records.
         </p>
-        <button id="checkout" class="button" type="button">Confirm simulated order</button>
-      </div>
-      <p class="muted">No tax, shipping, payment or real checkout. Demo selections are stored only in this browser.</p>
-    </div>
-    <div id="confirmation" class="confirm" role="status" tabindex="-1" hidden>
-    </div>
-    <div id="message" class="message" role="status" aria-live="polite" hidden>
-    </div>
-  </section>
-  <section class="section wrap" id="history-section">
-    <h2>Order History</h2>
-    <p>Reload in the same browser to find the saved demo reference and total. Clearing browser data can remove these records.</p>
-    <div id="history">
-    </div>
-    <button id="clear-demo" class="clear-button" type="button">Clear demo data</button>
-  </section>
-</main>
-<footer class="footer">
-  <p>Nippon Collective · IS117-005 · Demonstration</p>
-  <a href="version-b.html">Compare B</a> · <a href="research.html">Research</a> · <a href="https://github.com/VJS6-NJIT/IS117-Nippon-Collective">Repository</a>
-</footer>
-</body>
+        <div id="history"></div>
+        <button id="clear-demo" class="clear-button" type="button">
+          Clear demo data
+        </button>
+      </section>
+    </main>
+    <footer class="footer">
+      <p>Nippon Collective · IS117-005 · Demonstration</p>
+      <a href="version-b.html">Compare B</a> ·
+      <a href="research.html">Research</a> ·
+      <a href="https://github.com/VJS6-NJIT/IS117-Nippon-Collective"
+        >Repository</a
+      >
+    </footer>
+  </body>
 </html>
