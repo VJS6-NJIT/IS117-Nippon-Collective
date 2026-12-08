@@ -1,10 +1,113 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nippon Collective — Version B</title><link rel="stylesheet" href="shop.css"><script defer src="app.js"></script></head>
-<body class="story-first" data-version="B"><a class="skip" href="#main">Skip to main content</a>
-<header class="header"><a class="brand" href="index.html">◉ NIPPON <b>COLLECTIVE</b></a><nav class="nav" aria-label="Main"><a href="version-a.html">A: Shop first</a><a href="version-b.html" aria-current="page">B: Discover first</a><a href="#stories">Discover</a><a href="#shop">Shop</a><a href="#cart">Cart (<span id="cart-count">0</span>)</a><a href="#history-section">Order History</a><a href="research.html">Research</a></nav><span>Demo B · Story first</span></header>
-<main id="main"><section class="hero"><div class="wrap"><p class="eyebrow">Version B · Story-first</p><h1>Discover the stories behind the things we love.</h1><p>Begin with Japanese cultural themes, explore related sample objects and create a simulated order.</p><div class="hero-actions"><a class="button" href="#stories">Explore cultural themes</a><a class="button secondary" href="version-a.html">Compare version A</a></div><p class="notice" role="note">Educational demo only. Products, prices and orders are fictional; no real purchase or payment is possible.</p></div></section>
-<section class="section story-section" id="stories"><div class="wrap"><h2>Three paths into Japanese culture</h2><div class="story-grid"><article class="story-card"><div class="story-symbol" aria-hidden="true">布</div><h3>Craftsmanship and thoughtful wrapping</h3><p>Discover the cultural uses of Japanese wrapping cloth. <a href="https://www.japan.travel/en/guide/furoshiki/" target="_blank" rel="noopener noreferrer">Japan Travel source (new tab)</a>.</p><button class="button" type="button" data-feature="Traditional Crafts">Explore crafts</button></article><article class="story-card"><div class="story-symbol" aria-hidden="true">漫</div><h3>Illustrated worlds and popular culture</h3><p>Learn about Japanese manga storytelling. <a href="https://www.britannica.com/art/manga" target="_blank" rel="noopener noreferrer">Britannica source (new tab)</a>.</p><button class="button" type="button" data-feature="Anime &amp; Manga">Explore manga</button></article><article class="story-card"><div class="story-symbol" aria-hidden="true">茶</div><h3>Tea and meaningful gifts</h3><p>Explore tea-related objects and examples. <a href="https://www.japan.travel/en/guide/japanese-tea/" target="_blank" rel="noopener noreferrer">Japan Travel source (new tab)</a>.</p><button class="button" type="button" data-feature="Tea &amp; Cultural Gifts">Explore tea gifts</button></article></div></div></section>
-<section class="section wrap" id="shop"><h2>Continue with sample products</h2><div class="filter-bar"><div class="field"><label for="search">Search products</label><input id="search" type="search" placeholder="Try Furoshiki or manga"></div><div class="field"><label for="category-filter">Category</label><select id="category-filter"></select></div></div><p id="results-count" aria-live="polite"></p><div id="products" class="product-grid"></div></section>
-<section class="section wrap" id="cart"><div class="cart-panel"><h2>Demo cart</h2><div id="cart-items"></div><div class="summary"><p>Sample subtotal: <strong id="subtotal">$0.00</strong></p><button id="checkout" class="button" type="button">Confirm simulated order</button></div><p class="muted">No tax, shipping, payment or real checkout. Demo selections are stored only in this browser.</p></div><div id="confirmation" class="confirm" role="status" tabindex="-1" hidden></div><div id="message" class="message" role="status" aria-live="polite" hidden></div></section>
-<section class="section wrap" id="history-section"><h2>Order History</h2><p>Reload in the same browser to find the saved demo reference and total. Clearing browser data can remove these records.</p><div id="history"></div><button id="clear-demo" class="clear-button" type="button">Clear demo data</button></section></main><footer class="footer"><p>Nippon Collective · IS117-005 · Demonstration</p><a href="version-a.html">Compare A</a> · <a href="research.html">Research</a> · <a href="https://github.com/VJS6-NJIT/IS117-Nippon-Collective">Repository</a></footer></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nippon Collective — Version B</title>
+    <link rel="stylesheet" href="shop.css">
+    <script defer src="app.js">
+    </script>
+  </head>
+  <body class="story-first" data-version="B">
+    <a class="skip" href="#main">Skip to main content</a>
+    <header class="header">
+      <a class="brand" href="index.html">◉ NIPPON <b>COLLECTIVE</b>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="version-a.html">A: Shop first</a>
+      <a href="version-b.html" aria-current="page">B: Discover first</a>
+      <a href="#stories">Discover</a>
+      <a href="#shop">Shop</a>
+      <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+      <a href="#history-section">Order History</a>
+      <a href="research.html">Research</a>
+    </nav>
+    <span>Demo B · Story first</span>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Version B · Story-first</p>
+        <h1>Discover the stories behind the things we love.</h1>
+        <p>Begin with Japanese cultural themes, explore related sample objects and create a simulated order.</p>
+        <div class="hero-actions">
+          <a class="button" href="#stories">Explore cultural themes</a>
+          <a class="button secondary" href="version-a.html">Compare version A</a>
+        </div>
+        <p class="notice" role="note">Educational demo only. Products, prices and orders are fictional; no real purchase or payment is possible.</p>
+      </div>
+    </section>
+    <section class="section story-section" id="stories">
+      <div class="wrap">
+        <h2>Three paths into Japanese culture</h2>
+        <div class="story-grid">
+          <article class="story-card">
+            <div class="story-symbol" aria-hidden="true">布</div>
+            <h3>Craftsmanship and thoughtful wrapping</h3>
+            <p>Discover the cultural uses of Japanese wrapping cloth. <a href="https://www.japan.travel/en/guide/furoshiki/" target="_blank" rel="noopener noreferrer">Japan Travel source (new tab)</a>.</p>
+            <button class="button" type="button" data-feature="Traditional Crafts">Explore crafts</button>
+          </article>
+          <article class="story-card">
+            <div class="story-symbol" aria-hidden="true">漫</div>
+            <h3>Illustrated worlds and popular culture</h3>
+            <p>Learn about Japanese manga storytelling. <a href="https://www.britannica.com/art/manga" target="_blank" rel="noopener noreferrer">Britannica source (new tab)</a>.</p>
+            <button class="button" type="button" data-feature="Anime &amp; Manga">Explore manga</button>
+          </article>
+          <article class="story-card">
+            <div class="story-symbol" aria-hidden="true">茶</div>
+            <h3>Tea and meaningful gifts</h3>
+            <p>Explore tea-related objects and examples. <a href="https://www.japan.travel/en/guide/japanese-tea/" target="_blank" rel="noopener noreferrer">Japan Travel source (new tab)</a>.</p>
+            <button class="button" type="button" data-feature="Tea &amp; Cultural Gifts">Explore tea gifts</button>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap" id="shop">
+      <h2>Continue with sample products</h2>
+      <div class="filter-bar">
+        <div class="field">
+          <label for="search">Search products</label>
+          <input id="search" type="search" placeholder="Try Furoshiki or manga">
+        </div>
+        <div class="field">
+          <label for="category-filter">Category</label>
+          <select id="category-filter">
+          </select>
+        </div>
+      </div>
+      <p id="results-count" aria-live="polite">
+      </p>
+      <div id="products" class="product-grid">
+      </div>
+    </section>
+    <section class="section wrap" id="cart">
+      <div class="cart-panel">
+        <h2>Demo cart</h2>
+        <div id="cart-items">
+        </div>
+        <div class="summary">
+          <p>Sample subtotal: <strong id="subtotal">$0.00</strong>
+        </p>
+        <button id="checkout" class="button" type="button">Confirm simulated order</button>
+      </div>
+      <p class="muted">No tax, shipping, payment or real checkout. Demo selections are stored only in this browser.</p>
+    </div>
+    <div id="confirmation" class="confirm" role="status" tabindex="-1" hidden>
+    </div>
+    <div id="message" class="message" role="status" aria-live="polite" hidden>
+    </div>
+  </section>
+  <section class="section wrap" id="history-section">
+    <h2>Order History</h2>
+    <p>Reload in the same browser to find the saved demo reference and total. Clearing browser data can remove these records.</p>
+    <div id="history">
+    </div>
+    <button id="clear-demo" class="clear-button" type="button">Clear demo data</button>
+  </section>
+</main>
+<footer class="footer">
+  <p>Nippon Collective · IS117-005 · Demonstration</p>
+  <a href="version-a.html">Compare A</a> · <a href="research.html">Research</a> · <a href="https://github.com/VJS6-NJIT/IS117-Nippon-Collective">Repository</a>
+</footer>
+</body>
+</html>
