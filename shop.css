@@ -340,3 +340,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible {
     scroll-behavior: auto
   }
 }
+
+/* Original homepage brand mark */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.brand .logo {
+  width: 48px;
+  height: auto;
+  flex-shrink: 0;
+}
