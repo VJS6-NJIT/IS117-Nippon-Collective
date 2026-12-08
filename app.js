@@ -2,16 +2,16 @@
 (()=> {
   'use strict';
   const data=[
-  ['manga','Manga Art Notebook','Anime & Manga',14,'漫','Manga is Japanese comic and graphic storytelling. This notebook is fictional, not licensed merchandise.','https://www.britannica.com/art/manga'],
-  ['anime','Anime Illustration Print','Anime & Manga',18,'絵','Anime refers to animation associated with Japan. This print is fictional and unlicensed.','https://www.britannica.com/art/anime-Japanese-animation'],
-  ['music','Japanese Music Display Sleeve','Japanese Music',22,'音','This example sleeve illustrates a music-themed collectible; no real album or recording is included.','https://www.britannica.com/art/J-pop'],
-  ['furoshiki','Furoshiki Wrapping Cloth','Traditional Crafts',24,'布','Furoshiki are Japanese wrapping cloths used for carrying or presenting objects. This sample is not real inventory.','https://www.japan.travel/en/guide/furoshiki/'],
-  ['ceramic','Ceramic Tea Cup','Tea & Cultural Gifts',28,'茶','Tea plays a significant role in Japanese cultural practices. This fictional cup is not attributed to an artisan.','https://www.japan.travel/en/guide/japanese-tea/'],
-  ['washi','Washi Paper Letter Set','Stationery & Accessories',16,'紙','Washi is traditional Japanese handmade paper, produced using plant fibers and specialized techniques.','https://ich.unesco.org/en/RL/washi-craftsmanship-of-traditional-japanese-hand-made-paper-01001'],
-  ['chopsticks','Reusable Chopstick Set','Tea & Cultural Gifts',12,'箸','These fictional reusable chopsticks are example merchandise; no items are available for purchase.','https://www.japan.travel/en/guide/japanese-food-etiquette/'],
-  ['stamp','Decorative Stamp','Stationery & Accessories',11,'印','This fictional decorative stamp is not an official Japanese personal seal.','https://www.japan.travel/en/guide/japanese-souvenirs/'],
-  ['fan','Folding Fan Display','Traditional Crafts',20,'扇','This fan is an illustrative example of a craft-themed gift, without claims about its maker or authenticity.','https://www.japan.travel/en/guide/japanese-souvenirs/'],
-  ['city','City Pop Poster','Japanese Music',17,'楽','This invented poster suggests a Japanese pop-music theme and is not licensed merchandise.','https://www.britannica.com/art/J-pop']
+  ['manga','Manga Art Notebook','Anime & Manga',14,'漫','Manga is Japanese comic and graphic storytelling. This notebook is fictional, not licensed merchandise.','https://www.japan.travel/en/japan-magazine/2203_new-perspectives-japanese-pop-culture-literature-and-art-kadokaw/'],
+  ['anime','Anime Illustration Print','Anime & Manga',18,'絵','Anime refers to animation associated with Japan. This print is fictional and unlicensed.','https://www.japan.travel/en/japan-magazine/2203_new-perspectives-japanese-pop-culture-literature-and-art-kadokaw/'],
+  ['music','Japanese Music Display Sleeve','Japanese Music',22,'音','This example sleeve illustrates a music-themed collectible; no real album or recording is included.','https://www.japan.travel/en/tokyo2020/summertime-music-festivals/'],
+  ['furoshiki','Furoshiki Wrapping Cloth','Traditional Crafts',24,'布','Furoshiki are Japanese wrapping cloths used for carrying or presenting objects. This sample is not real inventory.','https://www.japan.travel/en/uk/inspiration/christmas-muji-2021/'],
+  ['ceramic','Ceramic Tea Cup','Tea & Cultural Gifts',28,'茶','Tea plays a significant role in Japanese cultural practices. This fictional cup is not attributed to an artisan.','https://faq.japan-travel.jnto.go.jp/en/guide/tea-ceremony/'],
+  ['washi','Washi Paper Letter Set','Stationery & Accessories',16,'紙','Washi is traditional Japanese handmade paper, produced using plant fibers and specialized techniques.','https://ich.unesco.org/en/RL/washi-craftsmanship-of-traditional-japanese-hand-made-paper-02291?RL=02291'],
+  ['chopsticks','Reusable Chopstick Set','Tea & Cultural Gifts',12,'箸','These fictional reusable chopsticks are example merchandise; no items are available for purchase.','https://www.japan.travel/en/responsible-travel-guide/japanese-customs-and-etiquette/'],
+  ['stamp','Decorative Stamp','Stationery & Accessories',11,'印','This fictional decorative stamp is not an official Japanese personal seal.','https://www.japan.travel/en/story/shopping-in-kyoto/'],
+  ['fan','Folding Fan Display','Traditional Crafts',20,'扇','This fan is an illustrative example of a craft-themed gift, without claims about its maker or authenticity.','https://www.jeepe.jp/en/articles/japanese-sensu-guide-1741'],
+  ['city','City Pop Poster','Japanese Music',17,'楽','This invented poster suggests a Japanese pop-music theme and is not licensed merchandise.','https://www.japan.travel/en/tokyo2020/summertime-music-festivals/']
   ].map(([id,name,category,price,icon,context,source])=>( {
     id,name,category,price,icon,context,source
   }));
@@ -61,16 +61,7 @@
     el('checkout').disabled=!cart.length
   }
   function drawHistory() {
-    el('history').innerHTML=orders.length?orders.map(o=>`<article class="order-entry"><h3>Demo ${o.reference.replace(/[^A-Za-z0-9-]/g,'')}</h3><p>${new Date(o.createdAt).toLocaleString()} · <strong>${money(o.total)}</strong></p><ul>${o.items.map(i=>`<li>$ {
-      String(i.name).replace(/[<>]/g,'')
-    }
-    × $ {
-      i.quantity
-    }
-    — $ {
-      money(i.lineTotal)
-    }
-    </li>`).join('')}</ul></article>`).join(''):'<p class="empty">No demo orders saved in this browser.</p>'
+    el('history').innerHTML=orders.length?orders.map(o=>`<article class="order-entry"><h3>Demo ${o.reference.replace(/[^A-Za-z0-9-]/g,'')}</h3><p>${new Date(o.createdAt).toLocaleString()} · <strong>${money(o.total)}</strong></p><ul>${o.items.map(i=>`<li>${String(i.name).replace(/[<>]/g, '')} × ${Number(i.quantity)} — ${money(i.lineTotal)}</li>`).join('')}</ul></article>`).join(''):'<p class="empty">No demo orders saved in this browser.</p>'
   }
   const categories=['All',...new Set(data.map(p=>p.category))];
   el('category-filter').innerHTML=categories.map(c=>`<option value="${c}">${c}</option>`).join('');
