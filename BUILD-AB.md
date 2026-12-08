@@ -3,7 +3,7 @@
 **Student / owner:** Vincent Steiner ([VJS6-NJIT](https://github.com/VJS6-NJIT))  
 **Course:** IS117-005 · Fall 2026  
 **Project type:** Solo (no teammate participation claimed)  
-**Status:** Both versions published; local checks passed; Version B selected by owner. Independent peer review and remaining published checks pending.
+**Status:** Both versions published; local checks passed; Version B selected by owner. All eight final published checks passed; independent peer review pending.
 
 ## Two implementations
 
@@ -29,7 +29,7 @@ Both storefronts and the homepage and research page were observed loading on Git
 4. Repeat from version B using the **Craftsmanship** story card to reach Furoshiki. Use its cultural source and finish/recover another demo order. Both versions use the same localStorage keys, so clear demo data before each independent comparison or record shared history as a test condition.
 5. At phone width (~375 px) check no clipped controls or horizontal overflow. Use Tab, Shift+Tab and Enter/Space to navigate both versions, operate search, category, add buttons, quantity, checkout and history. Check all navigation and cultural links.
 
-**Local verification (December 8, 2026):** Vincent confirmed all eight checks passed on both versions: logo, homepage navigation, cultural links, A/B navigation, search and filters, cart, checkout, and order history after reload. Exact test order references and totals were not recorded. **Published checks:** Both layouts load and show the original logo; remaining functional, phone and keyboard checks pending. **Independent student observation:** Pending.
+**Local verification (December 8, 2026):** Vincent confirmed all eight checks passed on both versions: logo, homepage navigation, cultural links, A/B navigation, search and filters, cart, checkout, and order history after reload. Exact test order references and totals were not recorded. **Published checks (December 8, 2026):** Vincent confirmed all eight final checks passed: homepage buttons, Version B primary link, Version A comparison link, research logo, research navigation, published cart/checkout/source links/order persistence, mobile layout, and keyboard navigation. **Independent student observation:** Pending.
 
 ### Storage and privacy
 
@@ -42,7 +42,7 @@ Keys: `nipponCollective.cart.v1`, `nipponCollective.orders.v1`. The browser stor
 | Primary path | Search/category → product → cart | Cultural story → category → product → cart |
 | Discovery emphasis | Fast product navigation | Cultural background upfront |
 | Possible risk | Users may overlook culture | Extra reading/clicks for known products |
-| Status | Published; remaining functional and peer checks pending | Published; remaining functional and peer checks pending |
+| Status | Published; owner checks passed; peer checks pending | Published; owner checks passed; peer checks pending |
 
 **Owner launch choice: Version B.** I chose the story-first layout because cultural appreciation is central to Nippon Collective. Visitors can learn about Japanese traditions and the meaning behind products before making a selection. I want the store to offer an educational and meaningful shopping experience, not just a catalog. This is my design decision, not a result of independent peer testing.
 
@@ -62,11 +62,11 @@ Reviewer should run the same task without coaching in both versions, record comp
 
 ## AI use and verification
 
-AI helped draft the initial shared JavaScript logic, responsive styling, and comparison/checklist. The owner confirmed local browser checks and published page loading. A page implementation is not a substitute for keyboard, phone, real-browser or independent peer checks.
+AI helped draft the initial shared JavaScript logic, responsive styling, and comparison/checklist. The owner confirmed local and published browser checks, including mobile and keyboard navigation. A page implementation is not a substitute for keyboard, phone, real-browser or independent peer checks.
 
 ## Submission
 
-Direct link to this Build A/B record (remaining checks and peer review are pending):
+Direct link to this Build A/B record (owner verification complete; independent peer review pending):
 
 https://github.com/VJS6-NJIT/IS117-Nippon-Collective/blob/main/BUILD-AB.md
 
