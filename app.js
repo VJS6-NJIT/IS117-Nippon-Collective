@@ -35,8 +35,8 @@
       "Traditional Crafts",
       24,
       "布",
-      "Furoshiki are Japanese wrapping cloths used for carrying or presenting objects. This sample is not real inventory.",
-      "https://www.japan.travel/en/uk/inspiration/christmas-muji-2021/",
+      "Furoshiki are reusable Japanese cloths used to wrap, carry and present objects. Different folding and tying methods suit different shapes. This sample is not real inventory.",
+      "https://www.gov-online.go.jp/eng/publicity/book/hlj/html/202009/202009_07_en.html",
     ],
     [
       "ceramic",
@@ -134,12 +134,20 @@
         )
         .slice(0, 50)
     : [];
+  const currentVersion = document.body.dataset.version === "B" ? "B" : "A";
   let search = "",
     filter = "All";
   function notice(message) {
     if (el("message")) {
       el("message").textContent = message;
       el("message").hidden = false;
+    }
+  }
+  function clearNotice() {
+    const message = el("message");
+    if (message) {
+      message.textContent = "";
+      message.hidden = true;
     }
   }
   function save(key, value) {
@@ -195,7 +203,7 @@
       ? orders
           .map(
             (o) =>
-              `<article class="order-entry"><h3>Demo ${o.reference.replace(/[^A-Za-z0-9-]/g, "")}</h3><p>${new Date(o.createdAt).toLocaleString()} · <strong>${money(o.total)}</strong></p><ul>${o.items.map((i) => `<li>${String(i.name).replace(/[<>]/g, "")} × ${Number(i.quantity)} — ${money(i.lineTotal)}</li>`).join("")}</ul></article>`,
+              `<article class="order-entry"><h3>Demo ${o.reference.replace(/[^A-Za-z0-9-]/g, "")}</h3><p>${o.version === "A" || o.version === "B" ? "Created in Version " + o.version : "Legacy order (version not recorded)"} · ${new Date(o.createdAt).toLocaleString()} · <strong>${money(o.total)}</strong></p><ul>${o.items.map((i) => `<li>${String(i.name).replace(/[<>]/g, "")} × ${Number(i.quantity)} — ${money(i.lineTotal)}</li>`).join("")}</ul></article>`,
           )
           .join("")
       : '<p class="empty">No demo orders saved in this browser.</p>';
@@ -236,6 +244,7 @@
         else item.quantity = Math.min(99, item.quantity);
         save(CART, cart);
         drawCart();
+        notice(item.quantity <= 0 ? byId(qty.dataset.qty).name + " removed. Subtotal: " + money(subtotal()) : byId(qty.dataset.qty).name + " quantity updated to " + item.quantity + ". Subtotal: " + money(subtotal()));
       }
       return;
     }
@@ -244,6 +253,7 @@
       cart = cart.filter((i) => i.productId !== rm.dataset.remove);
       save(CART, cart);
       drawCart();
+      notice(byId(rm.dataset.remove).name + " removed. Subtotal: " + money(subtotal()));
       return;
     }
     const feature = e.target.closest("[data-feature]");
@@ -275,19 +285,21 @@
         "-" +
         Math.random().toString(36).slice(2, 6).toUpperCase(),
       createdAt: new Date().toISOString(),
+      version: currentVersion,
       items,
       total: +subtotal().toFixed(2),
     };
     orders.unshift(order);
     orders = orders.slice(0, 50);
     const saved = save(ORDERS, orders);
+    clearNotice();
     cart = [];
     save(CART, cart);
     drawCart();
     drawHistory();
     el("confirmation").hidden = false;
     el("confirmation").innerHTML =
-      `<h3>Demo order confirmed</h3><p>Reference: <strong>${order.reference}</strong> · Total: <strong>${money(order.total)}</strong></p><p>No payment, shipment, customer account, or real purchase occurred. ${saved ? "Reload this browser and check Order History." : "Browser storage is unavailable; history may disappear."}</p>`;
+      `<h3>Demo order confirmed</h3><p>Created in Version ${currentVersion}</p><p>Reference: <strong>${order.reference}</strong> · Total: <strong>${money(order.total)}</strong></p><p>No payment, shipment, customer account, or real purchase occurred. ${saved ? "Reload this browser and check Order History." : "Browser storage is unavailable; history may disappear."}</p>`;
     el("confirmation").focus();
   });
   el("clear-demo").addEventListener("click", () => {
